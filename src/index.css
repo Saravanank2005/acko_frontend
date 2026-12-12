@@ -1,0 +1,103 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap");
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   ClaimDesk design system — customer app
+   --------------------------------------------------------------------------- */
+
+:root {
+  --brand: #4f46e5;
+  --ink: #0f172a;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  /* soft aurora page background — depth without heavy images */
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(900px 420px at -10% 15%, rgba(16, 185, 129, 0.10), transparent 55%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.tabular-nums, .tnum { font-variant-numeric: tabular-nums; }
+.font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+/* money is the hero — always mono + tabular */
+.money { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* cards with lift */
+.card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgb(226 232 240 / 0.9);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgb(15 23 42 / 0.05), 0 16px 32px -12px rgb(79 70 229 / 0.18);
+  border-color: rgb(165 180 252 / 0.9);
+}
+
+/* entrance motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-1 { animation-delay: 0.05s; } .rise-2 { animation-delay: 0.1s; }
+.rise-3 { animation-delay: 0.15s; } .rise-4 { animation-delay: 0.2s; }
+
+@keyframes pop {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-weight: 600; border-radius: 0.75rem; transition: all 0.2s ease;
+  cursor: pointer; user-select: none;
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn-primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1 55%, #818cf8);
+  color: #fff; box-shadow: 0 4px 14px -4px rgb(79 70 229 / 0.5);
+}
+.btn-primary:hover:not(:disabled) { box-shadow: 0 8px 22px -6px rgb(79 70 229 / 0.55); filter: brightness(1.05); }
+.btn-success {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff; box-shadow: 0 4px 14px -4px rgb(5 150 105 / 0.5);
+}
+.btn-success:hover:not(:disabled) { filter: brightness(1.05); }
+.btn-ghost { background: #fff; border: 1px solid rgb(203 213 225); color: rgb(51 65 85); }
+.btn-ghost:hover:not(:disabled) { background: rgb(248 250 252); border-color: rgb(148 163 184); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* inputs */
+.field {
+  width: 100%; border-radius: 0.75rem; border: 1px solid rgb(203 213 225);
+  background: #fff; padding: 0.65rem 0.9rem; font-size: 0.925rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgb(99 102 241 / 0.15); }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(203 213 225 / 0.8); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgb(148 163 184 / 0.9); background-clip: content-box; border: 2px solid transparent; }
+
+/* reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
